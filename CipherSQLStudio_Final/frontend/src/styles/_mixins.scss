@@ -1,0 +1,3 @@
+@mixin up($w) {
+  @media (min-width: $w) { @content; }
+}

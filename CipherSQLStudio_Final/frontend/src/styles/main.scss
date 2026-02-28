@@ -1,0 +1,40 @@
+@import "./variables";
+@import "./mixins";
+
+@media (min-width: 1281px) {
+  .attempt { max-width: 1200px; margin: 0 auto; }
+}
+
+.attempt {
+  padding: 12px;
+  display: grid;
+  gap: $gap;
+
+  &__question, &__editor, &__results, &__hint, &__sample {
+    border: $border;
+    border-radius: $radius;
+    padding: 12px;
+    background: #fff;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    border: $border;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+}
+
+@include up(641px) {
+  .attempt {
+    grid-template-columns: 1fr 1fr;
+    &__editor { grid-column: 1 / -1; }
+  }
+}
+
+@include up(1024px) {
+  .attempt {
+    grid-template-columns: 1.2fr 1fr;
+    &__editor { grid-column: auto; }
+  }
+}
